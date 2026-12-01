@@ -221,6 +221,7 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e;
 $("install").addEventListener("click", () => { deferred.prompt(); $("install").hidden = true; });
 if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) $("ios").hidden = false;
 
+$("ver").textContent = VERSION;
 renderAll();
 syncTime().then(tick);
 setInterval(tick, 15000);
