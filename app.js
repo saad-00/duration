@@ -51,17 +51,38 @@ function addWorkHours(start, n) {
     left -= E - m; nextDay();
   }
 }
+// الطلب المرفوع في يوم عطلة أو إجازة تبدأ مدته (أيام العمل) من 12:00 ص لأول يوم عمل بعده
+function workStart(start) {
+  if (!isOff(start)) return start;
+  const d = new Date(start);
+  do { d.setUTCDate(d.getUTCDate() + 1); } while (isOff(d));
+  d.setUTCHours(0, 0, 0, 0);
+  return d;
+}
 function addTime(start, n, mode) {
   if (mode === "whour") return addWorkHours(start, n);
   if (mode === "hour") return new Date(start.getTime() + n * H);
   const d = new Date(start);
   if (mode === "cal") { d.setUTCDate(d.getUTCDate() + n); return d; }
+  if (isOff(d)) {
+    // يوم البداية يُحسب يوم العمل الأول كاملاً، وتنتهي المدة مع نهاية يوم العمل رقم n
+    d.setTime(workStart(start).getTime());
+    for (let left = n - 1; left > 0;) { d.setUTCDate(d.getUTCDate() + 1); if (!isOff(d)) left--; }
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d;
+  }
   let left = n;
   while (left > 0) { d.setUTCDate(d.getUTCDate() + 1); if (!isOff(d)) left--; }
   return d;
 }
 function workElapsed(start, now) {
   let n = 0; const d = new Date(start);
+  if (isOff(d)) {
+    // من 12:00 ص لأول يوم عمل: يُعدّ كل يوم عمل اكتمل
+    d.setTime(workStart(start).getTime());
+    for (; d.getTime() + D <= now; d.setUTCDate(d.getUTCDate() + 1)) if (!isOff(d)) n++;
+    return n;
+  }
   for (;;) { d.setUTCDate(d.getUTCDate() + 1); if (d > now) break; if (!isOff(d)) n++; }
   return n;
 }
@@ -127,14 +148,16 @@ function renderWork() {
   const startStr = $("start").value;
   if (!startStr) { box.innerHTML = `<div class="msg">أدخل تاريخ ووقت بداية المرحلة لعرض النتيجة.</div>`; return; }
 
-  const [value, mode] = cell, start = parseWall(startStr), now = nowWall();
-  const due = addTime(start, value, mode), diff = due - now, el = now - start;
-  const done = mode === "whour" ? el / (due - start) : mode === "hour" ? el / (value * H) : mode === "cal" ? el / (value * D) : workElapsed(start, now) / value;
+  const [value, mode] = cell, now = nowWall();
+  const raw = parseWall(startStr), start = mode === "work" ? workStart(raw) : raw;
+  if (start !== raw) $("info").innerHTML += `<br>رُفع الطلب في يوم عطلة، فتبدأ المدة من <b>${fmt(start)}</b>`;
+  const due = addTime(raw, value, mode), diff = due - now, el = now - start;
+  const done = mode === "whour" ? el / (due - start) : mode === "hour" ? el / (value * H) : mode === "cal" ? el / (value * D) : workElapsed(raw, now) / value;
   const pct = Math.max(0, Math.min(1, done));
   const parts = span(Math.abs(diff)).split(" و ");
   const late = diff < 0, soon = !late && diff < D;
   const color = late ? "#ff948c" : soon ? "#93a9f5" : "#4fb6ec", hc = late ? "#ff948c" : "#5fe0a8";
-  const elapsed = el < 0 ? "لم تبدأ بعد" : `${workElapsed(start, now)} أيام عمل`;
+  const elapsed = el < 0 ? "لم تبدأ بعد" : `${workElapsed(raw, now)} أيام عمل`;
   const ni = STAGES.indexOf(stage) + 1, nxt = ni < STAGES.length ? `${STAGES[ni]} · ${full(rows[STAGES[ni]])}` : "لا توجد مرحلة تالية";
 
   box.innerHTML = ring(color, late ? 1 : pct, late ? "متجاوز" : "غير متجاوز", hc, parts[0], parts.slice(1).join(" و ")) +
