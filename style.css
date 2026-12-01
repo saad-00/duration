@@ -53,6 +53,11 @@ hr{border:0;height:1px;background:var(--line);margin:14px 0 4px}
 .install{width:100%;height:46px;margin-top:14px;border-radius:12px;border:1px solid var(--ac2);background:transparent;color:var(--ac2);font:inherit;font-weight:700;cursor:pointer}
 .clock{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mut)}
 .clock b{color:var(--txt)}
+.foot{display:flex;justify-content:center;align-items:center;gap:8px;margin:16px 0 4px;font-size:.78rem;color:var(--mut)}
+.foot b{color:var(--txt);font-weight:600}
+.foot::before{content:"";order:1;width:1px;height:12px;background:var(--line)}
+.foot a{order:2;display:inline-flex;align-items:center;gap:5px;color:var(--ac);text-decoration:none}
+.foot a:hover{text-decoration:underline}
 .feedback{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);text-decoration:none}
 .feedback svg{flex:none;color:var(--ac)}
 .feedback svg:last-child{color:var(--mut)}

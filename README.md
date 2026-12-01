@@ -26,7 +26,7 @@ A simple web tool that tells an employee whether a service request, complaint or
 | `style.css` | Styling |
 | `app.js` | Calculation logic |
 | `data.js` | **Settings and durations (edit here)** |
-| `manifest.json`, `sw.js`, `icons/` | Installable app support (app icon: a water drop with clock hands) |
+| `manifest.json`, `sw.js`, `version.js`, `icons/` | Installable app support (app icon: a water drop with clock hands) |
 | `logos/` | Operator company and parent company logos (currently hidden, see below) |
 
 ## Updating the durations
@@ -57,7 +57,7 @@ These settings are at the top of `data.js`:
 | `WORK_START`, `WORK_END` | 8 AM to 4 PM (used by the `k` type) |
 | `HOLIDAYS` | Official holidays, e.g. `"2026-10-20"` |
 
-After changing any file, increase the version in `sw.js` by one (it is now `v3`, so the next is `v4`) so users receive the update.
+After changing any file, change the version in `version.js` (it is now `v5.5`) so users receive the update. The version is shown at the bottom of the screen.
 
 ## Company logos
 
@@ -85,6 +85,7 @@ After a new app icon is published, phones that already installed the app may kee
 - عرض المرحلة التالية ومدتها في حال التأخر
 - المراحل: مدة التعامل، إدارة الشكاوي، تصعيد 1 و2 و3
 - أربعة أنواع للمدد: ساعات متواصلة، ساعات عمل (ضمن الدوام)، أيام عادية، أيام عمل (تُستثنى العطلة والإجازات)
+- الطلب المرفوع في يوم عطلة أو إجازة: تبدأ مدته بأيام العمل من الساعة 12:00 ص لأول يوم عمل بعده، ويُحسب ذلك اليوم يوم العمل الأول كاملاً
 - ملاحظات خاصة ببعض الخدمات (مثل الناقلات واسترداد الأموال)
 - بحث وفلترة بحسب النوع (خدمة / شكوى / بلاغ)، ووصول سريع لآخر 4 عمليات بحث
 - يعتمد على وقت الخادم وتوقيت ثابت للشركة بدل ساعة الجهاز
@@ -99,7 +100,7 @@ After a new app icon is published, phones that already installed the app may kee
 | `style.css` | التصميم |
 | `app.js` | منطق الحساب |
 | `data.js` | **الإعدادات والمدد (التعديل هنا)** |
-| `manifest.json` و`sw.js` و`icons/` | دعم التثبيت كتطبيق (الأيقونة: قطرة ماء بداخلها عقارب ساعة) |
+| `manifest.json` و`sw.js` و`version.js` و`icons/` | دعم التثبيت كتطبيق (الأيقونة: قطرة ماء بداخلها عقارب ساعة) |
 | `logos/` | شعارا الشركة المشغلة والشركة الأم (مخفيان حالياً، انظر أدناه) |
 
 ## تعديل المدد
@@ -130,7 +131,7 @@ After a new app icon is published, phones that already installed the app may kee
 | `WORK_START` و`WORK_END` | من 8 صباحاً إلى 4 عصراً (يستخدمها النوع `k`) |
 | `HOLIDAYS` | الإجازات الرسمية، مثل `"2026-10-20"` |
 
-بعد تعديل أي ملف ارفع رقم النسخة في `sw.js` بمقدار واحد (هي الآن `v3`، فالتالية `v4`) ليصل التحديث للمستخدمين.
+بعد تعديل أي ملف غيّر رقم النسخة في `version.js` (هي الآن `v5.5`) ليصل التحديث للمستخدمين. ويظهر رقم النسخة أسفل الشاشة.
 
 ## شعارا الشركتين
 
