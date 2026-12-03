@@ -57,7 +57,7 @@ These settings are at the top of `data.js`:
 | `WORK_START`, `WORK_END` | 8 AM to 4 PM (used by the `k` type) |
 | `HOLIDAYS` | Official holidays, e.g. `"2026-10-20"` |
 
-After changing any file, change the version in `version.js` (it is now `v0.9.0`) so users receive the update. The version is shown at the bottom of the screen. It follows MAJOR.MINOR.PATCH: a bug fix raises the last number (`v0.9.1`), a new feature raises the middle one (`v0.10.0`), and adopting the official data will make it `v1.0.0`.
+After changing any file, change the version in `version.js` (it is now `v0.10.0`) so users receive the update. The version is shown at the bottom of the screen. It follows MAJOR.MINOR.PATCH: a bug fix raises the last number (`v0.9.1`), a new feature raises the middle one (`v0.10.0`), and adopting the official data will make it `v1.0.0`.
 
 ## Company logos
 
@@ -131,7 +131,7 @@ After a new app icon is published, phones that already installed the app may kee
 | `WORK_START` و`WORK_END` | من 8 صباحاً إلى 4 عصراً (يستخدمها النوع `k`) |
 | `HOLIDAYS` | الإجازات الرسمية، مثل `"2026-10-20"` |
 
-بعد تعديل أي ملف غيّر رقم النسخة في `version.js` (هي الآن `v0.9.0`) ليصل التحديث للمستخدمين. ويظهر رقم النسخة أسفل الشاشة. والرقم من ثلاثة أجزاء (رئيسي.فرعي.إصلاح): إصلاح خطأ يرفع الرقم الأخير (`v0.9.1`)، وميزة جديدة ترفع الرقم الأوسط (`v0.10.0`)، واعتماد البيانات الرسمية يجعلها `v1.0.0`.
+بعد تعديل أي ملف غيّر رقم النسخة في `version.js` (هي الآن `v0.10.0`) ليصل التحديث للمستخدمين. ويظهر رقم النسخة أسفل الشاشة. والرقم من ثلاثة أجزاء (رئيسي.فرعي.إصلاح): إصلاح خطأ يرفع الرقم الأخير (`v0.9.1`)، وميزة جديدة ترفع الرقم الأوسط (`v0.10.0`)، واعتماد البيانات الرسمية يجعلها `v1.0.0`.
 
 ## شعارا الشركتين
 
